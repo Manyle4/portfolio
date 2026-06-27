@@ -1,26 +1,217 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── Dark mode strategy ─────────────────────────────────────── */
+@variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ─── Design Tokens (Tailwind v4 CSS-first config) ───────────── */
+@theme {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Border radius */
+  --radius-sm:  0.5rem;
+  --radius-md:  0.75rem;
+  --radius-lg:  1rem;
+  --radius-xl:  1.5rem;
+
+  /* Colours — light mode defaults */
+  --color-background:          oklch(0.98 0 0);
+  --color-foreground:          oklch(0.13 0.037 264);
+
+  --color-card:                oklch(1 0 0);
+  --color-card-foreground:     oklch(0.13 0.037 264);
+
+  --color-primary:             oklch(0.55 0.22 280);
+  --color-primary-foreground:  oklch(1 0 0);
+
+  --color-secondary:           oklch(0.96 0.004 264);
+  --color-secondary-foreground:oklch(0.45 0.02 264);
+
+  --color-muted:               oklch(0.96 0.004 264);
+  --color-muted-foreground:    oklch(0.45 0.02 264);
+
+  --color-accent:              oklch(0.60 0.19 250);
+  --color-accent-foreground:   oklch(1 0 0);
+
+  --color-border:              oklch(0.91 0.006 264);
+  --color-ring:                oklch(0.55 0.22 280);
+
+  /* Custom shadows */
+  --shadow-glow:               0 0 20px oklch(0.55 0.22 280 / 0.3);
+  --shadow-glow-lg:            0 0 40px oklch(0.55 0.22 280 / 0.2);
+  --shadow-glass:              0 8px 32px oklch(0 0 0 / 0.12);
+  --shadow-glass-dark:         0 8px 32px oklch(0 0 0 / 0.4);
+
+  /* Keyframe animations */
+  --animate-fade-in:       fade-in 0.5s ease-out forwards;
+  --animate-fade-in-left:  fade-in-left 0.5s ease-out forwards;
+  --animate-fade-in-right: fade-in-right 0.5s ease-out forwards;
+  --animate-float:         float 3s ease-in-out infinite;
+  --animate-shimmer:       shimmer 2s linear infinite;
+  --animate-pulse-glow:    pulse-glow 2s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in-left {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fade-in-right {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to   { background-position:  200% 0; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
   }
 }
 
+/* ─── Dark mode colour overrides ────────────────────────────── */
+.dark {
+  --color-background:           oklch(0.13 0.037 264);
+  --color-foreground:           oklch(0.87 0.02 240);
+
+  --color-card:                 oklch(0.16 0.037 264);
+  --color-card-foreground:      oklch(0.87 0.02 240);
+
+  --color-primary:              oklch(0.65 0.18 280);
+  --color-primary-foreground:   oklch(1 0 0);
+
+  --color-secondary:            oklch(0.22 0.03 264);
+  --color-secondary-foreground: oklch(0.65 0.02 240);
+
+  --color-muted:                oklch(0.22 0.03 264);
+  --color-muted-foreground:     oklch(0.65 0.02 240);
+
+  --color-accent:               oklch(0.65 0.19 250);
+  --color-accent-foreground:    oklch(1 0 0);
+
+  --color-border:               oklch(0.28 0.025 264);
+  --color-ring:                 oklch(0.65 0.18 280);
+}
+
+/* ─── Global base styles ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  border-color: var(--color-border);
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: oklch(0.55 0.22 280 / 0.2);
+  color: var(--color-primary);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-muted); }
+::-webkit-scrollbar-thumb {
+  background: oklch(0.55 0.22 280 / 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.55 0.22 280 / 0.7);
+}
+
+/* ─── Reusable utility classes ───────────────────────────────── */
+.glass {
+  background-color: oklch(1 0 0 / 0.7);
+  backdrop-filter: blur(24px);
+  border: 1px solid oklch(1 0 0 / 0.2);
+  box-shadow: var(--shadow-glass);
+}
+
+.dark .glass {
+  background-color: oklch(1 0 0 / 0.05);
+  border-color: oklch(1 0 0 / 0.1);
+  box-shadow: var(--shadow-glass-dark);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    to right,
+    var(--color-primary),
+    var(--color-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+}
+
+.container-custom {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.dark .glow-orb {
+  opacity: 0.1;
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
